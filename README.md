@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="docs/how-it-works.md"><strong>Documentation</strong></a> ·
-  <a href="#films">Films</a> ·
+  <a href="https://sensifai-bv.github.io/ergon-mcp-community/">Films</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="https://ergon.sensifai.com">ergon.sensifai.com</a> ·
   <a href="LICENSING.md">Licensing</a>
@@ -34,11 +34,12 @@ Click a picture to watch. The videos play in the browser; no account is needed.
 
 | Explainer (1:32) | Teaser (0:31) |
 | --- | --- |
-| [![Watch the Ergon MCP explainer](docs/media/explainer-poster.jpg)](https://github.com/Sensifai-BV/ergon-mcp-community/releases/download/media-v1/ergon-explainer.mp4) | [![Watch the Ergon MCP teaser](docs/media/teaser-poster.jpg)](https://github.com/Sensifai-BV/ergon-mcp-community/releases/download/media-v1/ergon-teaser.mp4) |
+| [![Watch the Ergon MCP explainer](docs/media/explainer-poster.jpg)](https://sensifai-bv.github.io/ergon-mcp-community/media/ergon-explainer.mp4) | [![Watch the Ergon MCP teaser](docs/media/teaser-poster.jpg)](https://sensifai-bv.github.io/ergon-mcp-community/media/ergon-teaser.mp4) |
 | How an agent reads the plant, asks to act, waits for a person, and leaves evidence. Narrated. | The idea in thirty seconds. |
 
-All films, including the 9-second hero intro, are on the
-[media release page](https://github.com/Sensifai-BV/ergon-mcp-community/releases/tag/media-v1).
+All three films, including the 9-second intro, play together on the
+**[films page](https://sensifai-bv.github.io/ergon-mcp-community/)**. To download them, use the
+[media release](https://github.com/Sensifai-BV/ergon-mcp-community/releases/tag/media-v1).
 
 ## Why Ergon
 
