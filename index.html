@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergon MCP · Films</title>
+<meta name="description" content="Films about Ergon MCP by Sensifai: the governed gateway between AI agents and industrial equipment.">
+<link rel="icon" href="favicon.svg">
+<style>
+  :root { color-scheme: dark; --teal: #5fe0e6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050a12; color: #e6edf5; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header img { width: 36px; height: 36px; border-radius: 9px; }
+  header b { font-size: 18px; } header b span { color: var(--teal); }
+  nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  a { color: var(--teal); }
+  h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 40px 0 8px; }
+  .lead { color: #a9b6c6; margin: 0 0 32px; max-width: 640px; }
+  figure { margin: 0 0 40px; }
+  video { width: 100%; border-radius: 14px; border: 1px solid #1c2836; background: #000; display: block; }
+  figcaption { margin-top: 10px; color: #a9b6c6; font-size: 15px; }
+  figcaption strong { color: #e6edf5; }
+  .grid { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } nav { margin-left: 0; } }
+  footer { color: #6f7d8f; font-size: 13px; border-top: 1px solid #1c2836; padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="favicon.svg" alt="">
+    <b>Ergon <span>MCP</span></b>
+    <nav aria-label="Links">
+      <a href="https://github.com/Sensifai-BV/ergon-mcp-community/blob/main/docs/how-it-works.md">Documentation</a>
+      <a href="https://github.com/Sensifai-BV/ergon-mcp-community">Source</a>
+      <a href="https://ergon.sensifai.com">ergon.sensifai.com</a>
+    </nav>
+  </header>
+  <h1>AI on the plant floor.<br>People in charge.</h1>
+  <p class="lead">Ergon MCP is the governed gateway between AI agents and industrial equipment. These films show how it works.</p>
+  <figure>
+    <video controls playsinline preload="metadata" poster="media/explainer-poster.jpg" src="media/ergon-explainer.mp4"></video>
+    <figcaption><strong>Explainer · 1:32 · narrated.</strong> How an agent reads the plant, asks to act, waits for a person, and leaves evidence.</figcaption>
+  </figure>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="media/teaser-poster.jpg" src="media/ergon-teaser.mp4"></video>
+      <figcaption><strong>Teaser · 0:31.</strong> The idea in thirty seconds.</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline muted preload="metadata" poster="media/hero-poster.jpg" src="media/ergon-hero.mp4"></video>
+      <figcaption><strong>Intro · 0:09 · silent.</strong> Plant, PLC and SCADA, connected to Ergon.</figcaption>
+    </figure>
+  </div>
+  <footer>© 2026 Sensifai · Ergon MCP Community edition is source-available under BUSL-1.1.</footer>
+</div>
+</body>
+</html>
