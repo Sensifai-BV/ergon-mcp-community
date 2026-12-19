@@ -1,0 +1,36 @@
+[package]
+name = "sensifai-connector-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Stage 03 native Linux connector process supervisor, TOCTOU-safe binary loader, cgroups/Landlock/Seccomp/netns isolation, OT egress broker, and hardened UDS gRPC transport."
+
+[dependencies]
+async-trait.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+hyper-util.workspace = true
+libc.workspace = true
+prost.workspace = true
+semver.workspace = true
+sensifai-application = { path = "../sensifai-application" }
+sensifai-connector-proto = { path = "../sensifai-connector-proto" }
+sensifai-domain = { path = "../sensifai-domain" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { version = "1.54.2", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-stream.workspace = true
+tonic.workspace = true
+tower.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+sensifai-connector-modbus = { path = "../sensifai-connector-modbus" }
+sensifai-modbus-map = { path = "../sensifai-modbus-map" }
+sensifai-policy-regorus = { path = "../sensifai-policy-regorus" }
+tempfile.workspace = true
+tonic-prost.workspace = true

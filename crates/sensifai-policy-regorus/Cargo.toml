@@ -1,0 +1,18 @@
+[package]
+name = "sensifai-policy-regorus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Embedded deterministic OPA Rego v1 policy engine adapter backed by Regorus with versioned SHA-256 verified bundles."
+
+[dependencies]
+hex.workspace = true
+regorus.workspace = true
+sensifai-application = { path = "../sensifai-application" }
+sensifai-domain = { path = "../sensifai-domain" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,44 @@
+{
+  "runtime_dir": "/run/ergon-mcp",
+  "sandbox_exec": "/usr/lib/ergon/sensifai-sandbox-exec",
+  "health_interval_secs": 10,
+  "trusted_keys": [
+    {
+      "key_id": "sensifai-connectors-2027",
+      "public_key_hex": "REPLACE_WITH_OUTPUT_OF_ergon-mcp_public-key",
+      "valid_from_unix": 1798761600,
+      "valid_until_unix": 1830297600
+    }
+  ],
+  "connectors": [
+    {
+      "instance_id": "plc-line1",
+      "source_id": "plc-line1",
+      "package_dir": "/opt/ergon/connectors/modbus",
+      "binary": "sensifai-modbus-tcp.bin",
+      "manifest": "sensifai-modbus-tcp.manifest.json",
+      "allowed_protocol_families": ["modbus"],
+      "limits": {
+        "max_memory_mb": 256, "max_cpu_percent": 100, "max_pids": 64,
+        "max_open_files": 128, "max_grpc_message_bytes": 1048576
+      },
+      "endpoints": [
+        {
+          "endpoint_id": "plc-line1",
+          "target_addr": "10.20.0.15:502",
+          "local_sandbox_port": 502,
+          "protocol_name": "modbus",
+          "guard": "ModbusTcpReadOnly"
+        }
+      ],
+      "args": [
+        "--modbus-addr", "127.0.0.1:502",
+        "--map-yaml", "/opt/ergon/maps/line1.yaml",
+        "--source-id", "plc-line1",
+        "--tenant-id", "demo-tenant"
+      ],
+      "ro_paths": ["/opt/ergon/maps"],
+      "isolation_mode": "ProductionMandatory"
+    }
+  ]
+}

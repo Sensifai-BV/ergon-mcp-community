@@ -1,0 +1,22 @@
+{
+  "write_kill_switch": false,
+  "grants": [
+    { "grant_id": "observe-plant", "tier": "Observe", "approval": "Autonomous", "limits": null,
+      "scope": { "subjects": null, "tenant": "demo-tenant", "site": "demo-site", "asset_prefix": "plant",
+                 "tags": null, "valid_from_ns": null, "valid_until_ns": null } },
+    { "grant_id": "analyse-plant", "tier": "Analyse", "approval": "Autonomous", "limits": null,
+      "scope": { "subjects": null, "tenant": "demo-tenant", "site": "demo-site", "asset_prefix": "plant",
+                 "tags": null, "valid_from_ns": null, "valid_until_ns": null } },
+    { "grant_id": "draft-plant", "tier": "Draft", "approval": "Autonomous", "limits": null,
+      "scope": { "subjects": null, "tenant": "demo-tenant", "site": "demo-site", "asset_prefix": "plant",
+                 "tags": null, "valid_from_ns": null, "valid_until_ns": null } },
+    { "grant_id": "oven-setpoint", "tier": "BoundedWrite", "approval": "Autonomous",
+      "limits": { "min": 150.0, "max": 220.0, "max_step": 200.0 },
+      "scope": { "subjects": ["demo-agent"], "tenant": "demo-tenant", "site": "demo-site",
+                 "asset_prefix": "plant/line1/oven1", "tags": ["oven1_temp_sp"],
+                 "valid_from_ns": null, "valid_until_ns": null } },
+    { "grant_id": "operate-line1", "tier": "Operate", "approval": "HumanApproval", "limits": null,
+      "scope": { "subjects": ["demo-agent"], "tenant": "demo-tenant", "site": "demo-site",
+                 "asset_prefix": "plant/line1", "tags": null, "valid_from_ns": null, "valid_until_ns": null } }
+  ]
+}

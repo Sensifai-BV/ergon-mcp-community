@@ -1,0 +1,46 @@
+services:
+  sil-ot:
+    build:
+      context: ./sim-ot
+      dockerfile: Dockerfile
+    container_name: sensifai-sil-ot
+    command:
+      - "--opcua-host"
+      - "0.0.0.0"
+      - "--opcua-port"
+      - "14840"
+      - "--rogue-opcua-port"
+      - "14841"
+      - "--modbus-addr"
+      - "0.0.0.0:15020"
+      - "--control-addr"
+      - "0.0.0.0:19100"
+      - "--pki-dir"
+      - "/var/lib/sensifai-sil/pki"
+      - "--tag-count"
+      - "500"
+      - "--update-ms"
+      - "200"
+      - "--update-batch"
+      - "50"
+    ports:
+      - "127.0.0.1:14840:14840"
+      - "127.0.0.1:14841:14841"
+      - "127.0.0.1:15020:15020"
+      - "127.0.0.1:19100:19100"
+    stop_grace_period: 1s
+    read_only: true
+    tmpfs:
+      - /var/lib/sensifai-sil:uid=65534,gid=65534,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - sil_isolated
+
+networks:
+  sil_isolated:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

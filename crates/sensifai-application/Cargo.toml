@@ -1,0 +1,19 @@
+[package]
+name = "sensifai-application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Hexagonal application use cases, port contracts, local offline identity/entitlement defaults, structural read-only enforcement, and fail-closed gateway config."
+
+[dependencies]
+async-trait.workspace = true
+hex.workspace = true
+sensifai-connector-proto = { path = "../sensifai-connector-proto" }
+sensifai-domain = { path = "../sensifai-domain" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

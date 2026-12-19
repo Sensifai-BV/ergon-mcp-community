@@ -1,0 +1,37 @@
+schema_version: "sensifai.modbus.map.v1"
+profile_id: "generic-chiller-plant"
+profile_origin: "generic-starter-template-uncalibrated-hardware"
+license: "Apache-2.0"
+x_status: "community-unverified"
+default_unit_id: 3
+default_byte_order: "CDAB"
+points:
+  - point_id: "chilled_supply_temp_c"
+    display_name: "Chilled Water Supply Temperature"
+    function: "input_registers"
+    address: 10
+    value_type: "i16"
+    unit: "degC"
+    scaling:
+      scale: 0.1
+      offset: 0.0
+  - point_id: "chilled_return_temp_c"
+    display_name: "Chilled Water Return Temperature"
+    function: "input_registers"
+    address: 11
+    value_type: "i16"
+    unit: "degC"
+    scaling:
+      scale: 0.1
+      offset: 0.0
+  - point_id: "evaporator_flow_m3h"
+    display_name: "Evaporator Volumetric Flow"
+    function: "input_registers"
+    address: 12
+    value_type: "f32"
+    unit: "m3/h"
+  - point_id: "flow_switch_ok"
+    display_name: "Differential Flow Switch Interlock"
+    function: "discrete_inputs"
+    address: 4
+    value_type: "bool"

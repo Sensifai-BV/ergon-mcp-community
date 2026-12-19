@@ -1,0 +1,8 @@
+Ergon MCP (working name) — OPC UA Connector (Go)
+Copyright (c) 2026 Sensifai
+Licensed under the Business Source License 1.1 (see the repository LICENSE; ADR-017).
+
+This binary/module links github.com/gopcua/opcua (v0.9.5), licensed under
+the MIT License, and google.golang.org/grpc / google.golang.org/protobuf
+(licensed under the Apache License, Version 2.0 / BSD-3-Clause).
+Zero MPL-2.0 or copyleft dependencies are linked.

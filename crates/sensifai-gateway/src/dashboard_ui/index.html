@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ergon MCP · Site control</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="login" class="login" hidden>
+    <div class="login-brand">
+      <img src="/mark.svg" alt="" class="mark">
+      <div><div class="wordmark">Ergon <span>MCP</span></div><div class="sub">Site gateway · by Sensifai</div></div>
+    </div>
+    <form id="login-form" class="card login-card" autocomplete="off">
+      <h1>Sign in to site control</h1>
+      <p class="muted">Use the approver or administrator token issued for this site. The agent's token cannot sign in here.</p>
+      <label for="token">Access token</label>
+      <input id="token" type="password" required minlength="16" autocomplete="off" spellcheck="false" placeholder="Paste your token">
+      <button type="submit" class="btn primary block">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+    <p class="login-foot muted">This page runs on the gateway inside your site. Nothing here leaves the plant network.</p>
+  </section>
+
+  <div id="app" class="shell" hidden>
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Site navigation">
+      <div class="side-brand">
+        <img src="/mark.svg" alt="" class="mark">
+        <div><div class="wordmark">Ergon <span>MCP</span></div><div class="sub">Site gateway · by Sensifai</div></div>
+      </div>
+      <div class="site-card">
+        <span id="site-mark" class="site-mark" aria-hidden="true"></span>
+        <div class="site-text"><div id="site-name" class="site-name"></div><div id="site-tenant" class="site-tenant"></div></div>
+      </div>
+      <nav class="side-nav" aria-label="Pages">
+        <div class="side-label">Control</div>
+        <button data-tab="overview" class="nav-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button data-tab="approvals" class="nav-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>
+          <span>Approvals</span><span id="badge-approvals" class="nav-badge warn" hidden></span>
+        </button>
+        <button data-tab="permissions" class="nav-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/></svg>
+          <span>Permissions</span><span id="badge-changes" class="nav-badge" hidden></span>
+        </button>
+        <div class="side-label">Records</div>
+        <button data-tab="activity" class="nav-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Activity</span>
+        </button>
+        <button data-tab="audit" class="nav-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h9a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/><path d="M5 6a3 3 0 013-3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          <span>Audit log</span>
+        </button>
+        <button data-tab="assets" class="nav-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg>
+          <span>Assets</span>
+        </button>
+      </nav>
+      <div class="side-foot">
+        <div class="me">
+          <span id="me-avatar" class="avatar" aria-hidden="true"></span>
+          <div class="me-text"><div id="me-name" class="me-name"></div><div id="me-role" class="me-role"></div></div>
+        </div>
+        <button id="logout" class="btn ghost sm" title="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h12"/></svg>
+          <span class="sr-only">Sign out</span>
+        </button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button id="menu" class="btn ghost icon only-mobile" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <span id="crumb-site" class="crumb"></span><span class="sep" aria-hidden="true">/</span><span id="crumb-page" class="crumb current" aria-current="page"></span>
+        </nav>
+        <div class="spacer"></div>
+        <span id="ks-pill" class="status-pill"></span>
+        <button id="theme" class="btn ghost icon" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+        </button>
+      </header>
+      <main id="content">
+        <section id="tab-overview" class="tab"></section>
+        <section id="tab-approvals" class="tab" hidden></section>
+        <section id="tab-permissions" class="tab" hidden></section>
+        <section id="tab-activity" class="tab" hidden></section>
+        <section id="tab-audit" class="tab" hidden></section>
+        <section id="tab-assets" class="tab" hidden></section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </div>
+
+  <dialog id="dialog">
+    <form method="dialog" id="dialog-form">
+      <div class="dialog-head"><h2 id="dialog-title"></h2></div>
+      <div id="dialog-body" class="dialog-body"></div>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn outline" formnovalidate>Cancel</button>
+        <button value="ok" id="dialog-ok" class="btn primary">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

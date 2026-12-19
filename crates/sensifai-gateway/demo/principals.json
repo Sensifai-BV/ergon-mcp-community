@@ -1,0 +1,51 @@
+[
+  {
+    "token_sha256": "4dbfa1926b1f18736c68d6c5ff4b1a0e9daa6ab082c7e7aff970ea6c456ff1e4",
+    "principal": {
+      "caller_sub": "demo-agent",
+      "mechanism": "LocalOfflineRbac",
+      "tenant_id": "demo-tenant",
+      "allowed_site": "demo-site",
+      "roles": [
+        "ergon:agent"
+      ]
+    }
+  },
+  {
+    "token_sha256": "afeac6b2c3ae9faba5f1a87d74c0c3b38b46e664255b1294d782ce860e38495d",
+    "principal": {
+      "caller_sub": "demo-approver",
+      "mechanism": "LocalOfflineRbac",
+      "tenant_id": "demo-tenant",
+      "allowed_site": "demo-site",
+      "roles": [
+        "ergon:approver"
+      ]
+    }
+  },
+  {
+    "token_sha256": "3b0706ba6f8dd8d2825a30637ff9dfcd800a9fc60fbb553368d73ad7a91feca6",
+    "principal": {
+      "caller_sub": "demo-admin",
+      "mechanism": "LocalOfflineRbac",
+      "tenant_id": "demo-tenant",
+      "allowed_site": "demo-site",
+      "roles": [
+        "ergon:admin",
+        "ergon:approver"
+      ]
+    }
+  },
+  {
+    "token_sha256": "bc51f22e7fe8e10371115c30860a6a4ebe62045d7680fc0f3be91f9a169807fb",
+    "principal": {
+      "caller_sub": "demo-admin-2",
+      "mechanism": "LocalOfflineRbac",
+      "tenant_id": "demo-tenant",
+      "allowed_site": "demo-site",
+      "roles": [
+        "ergon:admin"
+      ]
+    }
+  }
+]

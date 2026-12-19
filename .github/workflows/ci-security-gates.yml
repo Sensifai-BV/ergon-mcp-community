@@ -1,0 +1,81 @@
+name: CI & Security Gates
+
+# Supply-chain rules for this file:
+# - Every third-party action is pinned to a full commit SHA (tag in the trailing comment).
+#   Bump deliberately: `git ls-remote https://github.com/<owner>/<repo> 'refs/tags/<tag>*'`
+#   (use the `^{}` line for annotated tags).
+# - Toolchains come from repo pins: rust-toolchain.toml and go.mod `toolchain`.
+# - No step deletes caches or mutates the host.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-community:
+    name: Rust CE (fmt, clippy, hermetic tests, architecture/license guard)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned Rust toolchain (rust-toolchain.toml) and protoc
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - name: Formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy (deny warnings)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Hermetic workspace tests (sandbox/SIL tiers are #[ignore]d, never silently skipped)
+        run: cargo test --workspace --locked
+      - name: Report ignored (not executed) tests so they are visible, not counted as passes
+        run: cargo test --workspace --locked -- --list --ignored 2>/dev/null | grep ': test' || true
+      - name: Architecture, domain purity, proto read-only and SPDX license guard
+        run: python3 scripts/ci/check-architecture-and-licenses.py
+
+  go-opcua:
+    name: Go OPC UA connector
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: connectors/opcua-go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: connectors/opcua-go/go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l $(git ls-files '*.go' | grep -v '^gen/'))"
+      - run: go vet ./...
+      - run: go test -v ./...
+
+  supply-chain:
+    name: SBOM + OSV vulnerability audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: CycloneDX SBOM (CE only)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom-ce.cdx.json
+      - name: OSV batch audit (CE Rust + Go; fails on unmitigated CE blockers)
+        run: |
+          mkdir -p target/osv
+          python3 scripts/ci/osv-scan.py target/osv
+
+  sandbox-and-sil:
+    # Real bwrap + Landlock + seccomp + delegated cgroup v2, plus the Docker SIL lab.
+    # GitHub-hosted runners restrict unprivileged user namespaces and do not delegate cgroups,
+    # so this tier runs on a dedicated self-hosted runner, on demand.
+    name: Sandbox matrix + Docker SIL (self-hosted)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, linux, x64, sensifai-sil]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash scripts/ci/run-sandbox-and-sil-tests.sh --with-docker

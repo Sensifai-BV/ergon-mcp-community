@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/sensifai-domain",
+  "crates/sensifai-connector-proto",
+  "crates/sensifai-modbus-map",
+  "crates/sensifai-connector-modbus",
+  "crates/sensifai-connector-mqtt",
+  "crates/sensifai-policy-regorus",
+  "crates/sensifai-application",
+  "crates/sensifai-connector-runtime",
+  "crates/sensifai-arch-tests",
+  "crates/sensifai-gateway",
+]
+exclude = [
+  "poc/ipc-rust",
+  "poc/mcp-rust",
+  "poc/policy-bench/rust",
+  "poc/proto-rust",
+  "poc/sim-ot",
+  "sil/sim-ot",
+  "sil/fixtures",
+  "ee",
+]
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "BUSL-1.1"
+authors = ["Sensifai Engineering"]
+repository = "https://local.private/sensifai-industrial-mcp"
+rust-version = "1.88"
+
+[workspace.dependencies]
+async-trait = "0.1.92"
+ed25519-dalek = { version = "2.2.0", features = ["rand_core"] }
+hex = "0.4.3"
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+libc = "0.2.191"
+prost = "0.14.6"
+prost-build = "0.14.6"
+regorus = "0.15.0"
+rumqttc-v4-next = { version = "0.34.0", default-features = false, features = ["use-rustls-ring"] }
+rumqttc-v5-next = { version = "0.34.0", default-features = false, features = ["use-rustls-ring"] }
+rustls = { version = "0.23.46", default-features = false, features = ["logging", "ring", "std", "tls12"] }
+rustls-pki-types = "1.16.0"
+semver = "1.0.28"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10.9"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tokio-modbus = { version = "0.17.0", default-features = false, features = ["tcp"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["logging", "ring", "tls12"] }
+tokio-stream = { version = "0.1.19", features = ["net"] }
+tonic = "0.14.10"
+tonic-prost = "0.14.10"
+tonic-prost-build = "0.14.10"
+tower = "0.5.3"
+tracing = "0.1.44"
+unicode-normalization = "0.1.26"
+yaml_serde = "0.10.7"

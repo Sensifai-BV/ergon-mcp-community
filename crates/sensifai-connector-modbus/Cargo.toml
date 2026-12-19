@@ -1,0 +1,26 @@
+[package]
+name = "sensifai-connector-modbus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Out-of-process, structurally read-only Modbus TCP connector worker speaking sensifai.connector.v1 gRPC over hardened UDS."
+
+[dependencies]
+async-trait.workspace = true
+hex.workspace = true
+rustls.workspace = true
+rustls-pki-types.workspace = true
+sensifai-connector-proto = { path = "../sensifai-connector-proto" }
+sensifai-domain = { path = "../sensifai-domain" }
+sensifai-modbus-map = { path = "../sensifai-modbus-map" }
+sha2.workspace = true
+tokio = { version = "1.54.2", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-modbus.workspace = true
+tokio-rustls.workspace = true
+tokio-stream.workspace = true
+tonic.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,78 @@
+schema_version: "sensifai.modbus.map.v1"
+profile_id: "sil-reference-profile"
+profile_origin: "sil-sim-ot-deterministic-fixture"
+license: "Apache-2.0"
+x_status: "sil-fixture"
+default_unit_id: 1
+default_byte_order: "ABCD"
+points:
+  - point_id: "float_abcd_degC"
+    display_name: "SIL Float32 ABCD Reference"
+    function: "holding_registers"
+    address: 0
+    value_type: "f32"
+    byte_order: "ABCD"
+    unit: "degC"
+    description: "Deterministic 123.456 float32 encoded big-endian ABCD"
+  - point_id: "float_cdab_degC"
+    display_name: "SIL Float32 CDAB Reference"
+    function: "holding_registers"
+    address: 2
+    value_type: "f32"
+    byte_order: "CDAB"
+    unit: "degC"
+  - point_id: "float_badc_degC"
+    display_name: "SIL Float32 BADC Reference"
+    function: "holding_registers"
+    address: 4
+    value_type: "f32"
+    byte_order: "BADC"
+    unit: "degC"
+  - point_id: "float_dcba_degC"
+    display_name: "SIL Float32 DCBA Reference"
+    function: "holding_registers"
+    address: 6
+    value_type: "f32"
+    byte_order: "DCBA"
+    unit: "degC"
+  - point_id: "signed_i32_bar"
+    display_name: "SIL Int32 Negative Pressure Delta"
+    function: "holding_registers"
+    address: 8
+    value_type: "i32"
+    byte_order: "ABCD"
+    unit: "bar"
+  - point_id: "unsigned_u32_raw"
+    display_name: "SIL UInt32 Counter"
+    function: "holding_registers"
+    address: 10
+    value_type: "u32"
+    byte_order: "ABCD"
+    unit: "count"
+  - point_id: "scaled_u16_degC"
+    display_name: "SIL Scaled UInt16 Temperature"
+    function: "holding_registers"
+    address: 12
+    value_type: "u16"
+    byte_order: "ABCD"
+    unit: "degC"
+    scaling:
+      scale: 0.1
+      offset: 0.0
+  - point_id: "input_reg_0"
+    display_name: "SIL Input Register 0"
+    function: "input_registers"
+    address: 0
+    value_type: "u16"
+    byte_order: "ABCD"
+    unit: "raw"
+  - point_id: "coil_pump_run_0"
+    display_name: "SIL Coil 0 Status"
+    function: "coils"
+    address: 0
+    value_type: "bool"
+  - point_id: "discrete_interlock_1"
+    display_name: "SIL Discrete Input 1 Status"
+    function: "discrete_inputs"
+    address: 1
+    value_type: "bool"

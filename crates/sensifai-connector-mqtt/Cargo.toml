@@ -1,0 +1,29 @@
+[package]
+name = "sensifai-connector-mqtt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version = "1.89"
+description = "Out-of-process, strictly passive read-only MQTT 3.1.1 / 5.0 and Sparkplug B v3.0 consumer worker."
+
+[dependencies]
+async-trait.workspace = true
+hex.workspace = true
+prost.workspace = true
+rumqttc_v4 = { package = "rumqttc-v4-next", version = "0.34.0", default-features = false, features = ["use-rustls-ring"] }
+rumqttc_v5 = { package = "rumqttc-v5-next", version = "0.34.0", default-features = false, features = ["use-rustls-ring"] }
+rustls.workspace = true
+rustls-pki-types.workspace = true
+sensifai-connector-proto = { path = "../sensifai-connector-proto" }
+sensifai-domain = { path = "../sensifai-domain" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { version = "1.54.2", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-stream.workspace = true
+tonic.workspace = true
+
+[build-dependencies]
+prost-build.workspace = true

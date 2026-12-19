@@ -1,0 +1,83 @@
+# License, Supply-Chain & Advisory Policy for Ergon MCP (Community edition)
+# First-party crates are BUSL-1.1 (ADR-017) and are allowed via [[licenses.exceptions]] below;
+# BUSL-1.1 remains DENIED for every third-party dependency.
+# Compatible with cargo-deny and our automated CI SPDX guard (scripts/ci/check-supply-chain.py).
+
+[licenses]
+confidence-threshold = 0.8
+allow = [
+  "Apache-2.0",
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "Zlib",
+  "CC0-1.0",
+  "Unlicense",
+  # Allowed in Apache-2.0 build only if triple-licensed with permissive terms (e.g. r-efi: MIT OR Apache-2.0 OR LGPL-2.1-or-later)
+  # MPL-2.0 is restricted to isolated out-of-process OPC UA connector crates outside Core & subject to formal distribution review.
+]
+deny = [
+  "GPL-2.0",
+  "GPL-2.0-only",
+  "GPL-2.0-or-later",
+  "GPL-3.0",
+  "GPL-3.0-only",
+  "GPL-3.0-or-later",
+  "AGPL-3.0",
+  "AGPL-3.0-only",
+  "AGPL-3.0-or-later",
+  "SSPL-1.0",
+  "BUSL-1.1",
+]
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-domain"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-connector-proto"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-modbus-map"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-connector-modbus"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-connector-mqtt"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-policy-regorus"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-application"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-connector-runtime"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-arch-tests"
+
+[[licenses.exceptions]]
+allow = ["BUSL-1.1"]
+crate = "sensifai-gateway"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[advisories]
+# Any CVE found by Trivy/cargo-audit must be tracked in docs/planning/risks-and-dependencies.md
+vulnerability = "deny"
+yanked = "warn"

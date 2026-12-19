@@ -1,0 +1,34 @@
+schema_version: "sensifai.modbus.map.v1"
+profile_id: "generic-ups-battery"
+profile_origin: "generic-starter-template-uncalibrated-hardware"
+license: "Apache-2.0"
+x_status: "community-unverified"
+default_unit_id: 4
+default_byte_order: "ABCD"
+points:
+  - point_id: "battery_soc_pct"
+    display_name: "Battery State of Charge"
+    function: "input_registers"
+    address: 0
+    value_type: "u16"
+    unit: "pct"
+  - point_id: "battery_bus_v"
+    display_name: "Battery String Voltage"
+    function: "input_registers"
+    address: 1
+    value_type: "u16"
+    unit: "V"
+    scaling:
+      scale: 0.1
+      offset: 0.0
+  - point_id: "ups_load_pct"
+    display_name: "Output Apparent Load"
+    function: "input_registers"
+    address: 2
+    value_type: "u16"
+    unit: "pct"
+  - point_id: "on_battery_active"
+    display_name: "Utility Fail / On Battery"
+    function: "discrete_inputs"
+    address: 0
+    value_type: "bool"

@@ -1,0 +1,20 @@
+[package]
+name = "sensifai-arch-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Automated architecture, dependency boundary, read-only structural enforcement, and end-to-end Stage 02 verification tests."
+
+[dependencies]
+async-trait.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+sensifai-application = { path = "../sensifai-application" }
+sensifai-connector-proto = { path = "../sensifai-connector-proto" }
+sensifai-domain = { path = "../sensifai-domain" }
+sensifai-policy-regorus = { path = "../sensifai-policy-regorus" }
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true

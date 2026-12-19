@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package sensifai.connector.v1;
+
+// Sensifai Industrial MCP Connector Contract v1 (strictly read-only).
+// Write RPCs (WriteTag, SetSetpoint, StartStop, AckAlarm, ProgramDownload, ArbitrarySql)
+// are structurally absent from v1.x.
+service IndustrialConnector {
+  rpc Handshake(HandshakeRequest) returns (HandshakeResponse);
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+  rpc DiagnoseConnection(DiagnoseRequest) returns (DiagnoseResponse);
+  rpc Browse(BrowseRequest) returns (BrowseResponse);
+  rpc DescribeNode(DescribeNodeRequest) returns (DescribeNodeResponse);
+  rpc ReadBatch(ReadBatchRequest) returns (ReadBatchResponse);
+  rpc Subscribe(SubscribeRequest) returns (stream TelemetryBatch);
+  rpc QueryHistory(HistoryQueryRequest) returns (HistoryQueryResponse);
+  rpc QueryAlarms(AlarmQueryRequest) returns (AlarmQueryResponse);
+}
+
+message HandshakeRequest {
+  string gateway_version = 1;
+  bool require_read_only = 2;
+  string expected_contract_version = 3;
+}
+
+message HandshakeResponse {
+  string connector_id = 1;
+  string connector_version = 2;
+  string protocol_family = 3;
+  CapabilityFlags capabilities = 4;
+  string spdx_license = 5;
+  string contract_version = 6;
+  string manifest_sha256 = 7;
+}
+
+message CapabilityFlags {
+  bool supports_browse = 1;
+  bool supports_subscribe = 2;
+  bool supports_history = 3;
+  bool supports_aggregates = 4;
+  bool supports_alarms = 5;
+  bool supports_tls = 6;
+  bool supports_metadata_units = 7;
+  // Structural safety lock: MUST always be false in v1.x releases.
+  bool supports_controlled_write = 8;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  enum ServingStatus {
+    SERVING_STATUS_UNSPECIFIED = 0;
+    SERVING_STATUS_SERVING = 1;
+    SERVING_STATUS_DEGRADED = 2;
+    SERVING_STATUS_NOT_SERVING = 3;
+  }
+  ServingStatus status = 1;
+  string detail = 2;
+  uint64 active_subscriptions = 3;
+  uint64 reconnect_count = 4;
+}
+
+message DiagnoseRequest {
+  string source_id = 1;
+}
+
+message DiagnoseResponse {
+  bool ok = 1;
+  string failing_layer = 2;
+  string detail = 3;
+  int64 rtt_us = 4;
+}
+
+message BrowseRequest {
+  string source_id = 1;
+  string root_node_id = 2;
+  uint32 max_depth = 3;
+  uint32 page_size = 4;
+  string cursor = 5;
+}
+
+message NodeDescriptor {
+  string node_id = 1;
+  string display_name = 2;
+  string data_type = 3;
+  string engineering_unit = 4;
+  bool readable = 5;
+}
+
+message BrowseResponse {
+  repeated NodeDescriptor nodes = 1;
+  string next_cursor = 2;
+  bool truncated = 3;
+}
+
+message DescribeNodeRequest {
+  string source_id = 1;
+  string node_id = 2;
+}
+
+message DescribeNodeResponse {
+  NodeDescriptor node = 1;
+  string description = 2;
+  string companion_spec_uri = 3;
+}
+
+message ReadBatchRequest {
+  string source_id = 1;
+  repeated string point_ids = 2;
+}
+
+message ReadBatchResponse {
+  repeated DataPoint points = 1;
+}
+
+message SubscribeRequest {
+  string source_id = 1;
+  repeated string point_ids = 2;
+  uint32 sampling_interval_ms = 3;
+  uint32 publishing_interval_ms = 4;
+  uint32 max_notifications_per_publish = 5;
+}
+
+message TelemetryBatch {
+  string source_id = 1;
+  uint64 sequence_no = 2;
+  repeated DataPoint points = 3;
+}
+
+message HistoryQueryRequest {
+  string source_id = 1;
+  repeated string point_ids = 2;
+  int64 start_ts_ns = 3;
+  int64 end_ts_ns = 4;
+  uint32 max_points = 5;
+}
+
+message HistoryQueryResponse {
+  repeated DataPoint points = 1;
+  bool truncated = 2;
+}
+
+message AlarmQueryRequest {
+  string source_id = 1;
+  uint32 limit = 2;
+}
+
+message AlarmRecord {
+  string alarm_uid = 1;
+  int64 active_ts_ns = 2;
+  uint32 priority = 3;
+  string state = 4;
+  string message = 5;
+}
+
+message AlarmQueryResponse {
+  repeated AlarmRecord alarms = 1;
+}
+
+enum ClockOrigin {
+  CLOCK_ORIGIN_UNSPECIFIED = 0;
+  CLOCK_ORIGIN_PROTOCOL_SOURCE = 1;
+  CLOCK_ORIGIN_GATEWAY_INGEST_FALLBACK = 2;
+}
+
+message DataQuality {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_GOOD = 1;
+    STATUS_UNCERTAIN = 2;
+    STATUS_BAD_COMM = 3;
+    STATUS_BAD_CONFIG = 4;
+    STATUS_STALE = 5;
+    STATUS_BAD_DATA = 6;
+    STATUS_BAD_TYPE = 7;
+  }
+  Status status = 1;
+  uint32 protocol_status_code = 2;
+  string detail = 3;
+}
+
+message DataPoint {
+  string point_id = 1;
+  int64 source_timestamp_ns = 2;
+  int64 ingest_timestamp_ns = 3;
+  bool has_source_timestamp = 4;
+  ClockOrigin clock_origin = 12;
+  oneof value {
+    double float64_val = 5;
+    int64 int64_val = 6;
+    bool bool_val = 7;
+    string string_val = 8;
+    bytes raw_json_val = 9;
+  }
+  DataQuality quality = 10;
+  string engineering_unit = 11;
+}

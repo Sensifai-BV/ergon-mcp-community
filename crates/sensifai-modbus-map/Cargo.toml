@@ -1,0 +1,14 @@
+[package]
+name = "sensifai-modbus-map"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "Declarative read-only Modbus YAML register-map validator, byte/word-order decoder, and bounded PDU coalescing planner."
+
+[dependencies]
+sensifai-domain = { path = "../sensifai-domain" }
+serde.workspace = true
+thiserror.workspace = true
+yaml_serde.workspace = true

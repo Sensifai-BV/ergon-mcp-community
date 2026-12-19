@@ -1,0 +1,30 @@
+{
+  "tenant": "demo-tenant",
+  "site": "demo-site",
+  "assets": [
+    {
+      "path": "plant/line1/oven1",
+      "source_id": "plc-line1",
+      "description": "Curing oven, line 1",
+      "tags": [
+        { "id": "oven1_temp_pv", "unit": "degC", "description": "Oven temperature (measured)" },
+        { "id": "oven1_temp_sp", "unit": "degC", "description": "Oven temperature setpoint", "writable": true }
+      ]
+    },
+    {
+      "path": "plant/line1/conveyor1",
+      "source_id": "plc-line1",
+      "description": "Infeed conveyor",
+      "tags": [
+        { "id": "conv1_speed", "unit": "m/min", "description": "Conveyor speed" }
+      ]
+    },
+    {
+      "path": "plant/line1/sis",
+      "source_id": "plc-line1",
+      "description": "Line 1 safety instrumented system (never accessible)",
+      "safety_system": true,
+      "tags": [ { "id": "sis_trip", "description": "SIS trip status" } ]
+    }
+  ]
+}

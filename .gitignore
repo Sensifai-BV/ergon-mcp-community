@@ -1,0 +1,42 @@
+# Build artifacts & caches
+/target/
+**/target/
+/bin/
+poc/*/bin/
+poc/policy-bench/go/bin/
+**/*.rs.bk
+*.profraw
+*.profdata
+
+# Secrets, private keys, certificates & local env
+.env
+.env.*
+*.pem
+*.key
+*.der
+*.p12
+pki/
+client_pki/
+**/pki/
+
+# Temporary runtime & logs
+/tmp/
+*.tmp
+*.sock
+poc/results/*.server.log
+
+# Media work: only sources are tracked (storyboards, scripts, HyperFrames compositions).
+# Generated clips, stills, renders, voice and caches stay local.
+ee/media/out/
+ee/media/clips/
+ee/media/stills/
+ee/media/screens/
+ee/media/*.mp4
+ee/media/*.jpg
+ee/media/*/assets/
+ee/media/*/.hyperframes/
+ee/media/*/.thumbnails/
+ee/media/*/.waveform-cache/
+ee/media/*/.transcode-cache/
+ee/media/*/node_modules/
+ee/media/*/renders/

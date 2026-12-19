@@ -1,0 +1,49 @@
+schema_version: "sensifai.modbus.map.v1"
+profile_id: "generic-three-phase-meter"
+profile_origin: "generic-starter-template-uncalibrated-hardware"
+license: "Apache-2.0"
+x_status: "community-unverified"
+default_unit_id: 1
+default_byte_order: "ABCD"
+points:
+  - point_id: "voltage_l1_n_v"
+    display_name: "Phase L1-N RMS Voltage"
+    function: "input_registers"
+    address: 0
+    value_type: "f32"
+    unit: "V"
+  - point_id: "current_l1_a"
+    display_name: "Phase L1 RMS Current"
+    function: "input_registers"
+    address: 2
+    value_type: "f32"
+    unit: "A"
+  - point_id: "active_power_kw"
+    display_name: "Total Active Power"
+    function: "input_registers"
+    address: 4
+    value_type: "f32"
+    unit: "kW"
+  - point_id: "total_energy_kwh"
+    display_name: "Cumulative Imported Active Energy"
+    function: "input_registers"
+    address: 6
+    value_type: "u64"
+    unit: "kWh"
+    scaling:
+      scale: 0.001
+      offset: 0.0
+  - point_id: "line_frequency_hz"
+    display_name: "Grid Frequency"
+    function: "holding_registers"
+    address: 0
+    value_type: "u16"
+    unit: "Hz"
+    scaling:
+      scale: 0.01
+      offset: 0.0
+  - point_id: "main_breaker_closed"
+    display_name: "Main Feeder Breaker Closed"
+    function: "discrete_inputs"
+    address: 0
+    value_type: "bool"

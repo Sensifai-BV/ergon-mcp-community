@@ -1,0 +1,47 @@
+schema_version: "sensifai.modbus.map.v1"
+profile_id: "generic-vfd-drive"
+profile_origin: "generic-starter-template-uncalibrated-hardware"
+license: "Apache-2.0"
+x_status: "community-unverified"
+default_unit_id: 2
+default_byte_order: "ABCD"
+points:
+  - point_id: "output_frequency_hz"
+    display_name: "Drive Output Frequency"
+    function: "holding_registers"
+    address: 100
+    value_type: "u16"
+    unit: "Hz"
+    scaling:
+      scale: 0.01
+      offset: 0.0
+  - point_id: "motor_current_a"
+    display_name: "Motor Stator Current"
+    function: "holding_registers"
+    address: 101
+    value_type: "u16"
+    unit: "A"
+    scaling:
+      scale: 0.1
+      offset: 0.0
+  - point_id: "dc_bus_voltage_v"
+    display_name: "DC Link Bus Voltage"
+    function: "holding_registers"
+    address: 102
+    value_type: "u16"
+    unit: "V"
+  - point_id: "motor_torque_pct"
+    display_name: "Estimated Shaft Torque"
+    function: "holding_registers"
+    address: 103
+    value_type: "i16"
+    unit: "pct"
+    scaling:
+      scale: 0.1
+      offset: 0.0
+  - point_id: "drive_fault_bit"
+    display_name: "Drive Trip Active Bit"
+    function: "holding_registers"
+    address: 110
+    bit_offset: 3
+    value_type: "bool"
